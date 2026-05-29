@@ -1,0 +1,158 @@
+<div class="inventory-page container-fluid px-4 py-4">
+
+    @if(alertMessage) {
+    <div class="alert alert-{{alertType}} alert-dismissible fade show custom-alert" role="alert">
+        {{ alertMessage }}
+        <button type="button" class="btn-close" (click)="alertMessage = ''"></button>
+    </div>
+    }
+
+    <div class="page-header mb-4">
+        <div>
+            <h2>Inventory Management</h2>
+            <p>Manage product stock, reorder levels, and inventory records.</p>
+        </div>
+    </div>
+
+    <div class="card inventory-card mb-4">
+        <div class="card-header">
+            {{ isEditMode ? 'Update Inventory Item' : 'Add Inventory Item' }}
+        </div>
+
+        <div class="card-body">
+            <form #inventoryForm="ngForm" (ngSubmit)="onSubmit(inventoryForm)">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Product ID</label>
+                        <input type="number" class="form-control" placeholder="Enter product ID" name="productID"
+                            [(ngModel)]="inventoryData.productID">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Product Name</label>
+                        <input type="text" class="form-control" placeholder="Enter product name" name="productName"
+                            [(ngModel)]="inventoryData.productName">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Stock Available</label>
+                        <input type="number" class="form-control" placeholder="Enter available stock"
+                            name="stockAvailable" [(ngModel)]="inventoryData.stockAvailable">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Reorder Stock</label>
+                        <input type="number" class="form-control" placeholder="Enter reorder stock" name="reorderStock"
+                            [(ngModel)]="inventoryData.reorderStock">
+                    </div>
+
+                </div>
+
+                <div class="d-flex justify-content-center gap-2 mt-4">
+                    <button type="submit" class="btn btn-main px-5" [disabled]="isSubmitLoading">
+
+                        @if(isSubmitLoading) {
+                        <span class="spinner-border spinner-border-sm me-2"></span>
+                        }
+
+                        {{ isSubmitLoading ? 'Please wait...' : (isEditMode ? 'Update Inventory' : 'Save Inventory') }}
+                    </button>
+
+                    @if(isEditMode) {
+                    <button type="button" class="btn btn-cancel px-4" (click)="resetForm(); inventoryForm.resetForm({
+                productID: 0,
+                productName: '',
+                stockAvailable: 0,
+                reorderStock: 0
+              })">
+                        Cancel
+                    </button>
+                    }
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <div class="card table-card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <div>
+                Inventory Details
+            </div>
+
+            <span class="record-badge">
+                Total Records: {{ inventoryList.length }}
+            </span>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle inventory-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Product Name</th>
+                            <th>Stock Available</th>
+                            <th>Reorder Stock</th>
+                            <th>Stock Status</th>
+                            <th class="text-center">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @for(item of inventoryList; track item.productID) {
+                        <tr>
+                            <td>{{ item.productID }}</td>
+
+                            <td>
+                                <strong>{{ item.productName }}</strong>
+                            </td>
+
+                            <td>{{ item.stockAvailable }}</td>
+
+                            <td>{{ item.reorderStock }}</td>
+
+                            <td>
+                                @if(item.stockAvailable <= item.reorderStock) { <span class="badge bg-danger">Low
+                                    Stock</span>
+                                    } @else {
+                                    <span class="badge bg-success">Available</span>
+                                    }
+                            </td>
+
+                            <td class="text-center">
+                                <button class="btn btn-edit btn-sm mx-1" (click)="editInventory(item)">
+                                    Edit
+                                </button>
+
+                                <button class="btn btn-delete btn-sm mx-1" (click)="deleteInventory(item.productID)"
+                                    [disabled]="deletingProductID === item.productID">
+
+                                    @if(deletingProductID === item.productID) {
+                                    <span class="spinner-border spinner-border-sm me-1"></span>
+                                    }
+
+                                    {{ deletingProductID === item.productID ? 'Deleting...' : 'Delete' }}
+                                </button>
+                            </td>
+                        </tr>
+                        }
+
+                        @if(inventoryList.length === 0) {
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">
+                                No inventory records found.
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>

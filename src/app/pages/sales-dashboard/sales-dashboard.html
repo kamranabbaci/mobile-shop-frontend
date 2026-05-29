@@ -1,0 +1,179 @@
+<div class="sales-dashboard-page container-fluid px-4 py-4">
+
+    <div class="page-header mb-4">
+        <div>
+            <h2>Sales Dashboard</h2>
+            <p>Daily, monthly, product-wise, and customer-wise sales performance.</p>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div>
+                    <h6>Total Sales</h6>
+                    <h3>{{ totalSales }}</h3>
+                </div>
+                <i class="bi bi-cart-check-fill"></i>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div>
+                    <h6>Total Revenue</h6>
+                    <h3>Rs. {{ totalRevenue }}</h3>
+                </div>
+                <i class="bi bi-cash-stack"></i>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div>
+                    <h6>Today Revenue</h6>
+                    <h3>Rs. {{ todayRevenue }}</h3>
+                </div>
+                <i class="bi bi-calendar-check-fill"></i>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div>
+                    <h6>This Month</h6>
+                    <h3>Rs. {{ monthlyRevenue }}</h3>
+                </div>
+                <i class="bi bi-graph-up-arrow"></i>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-6">
+            <div class="card dashboard-card">
+                <div class="card-header">
+                    Daily Sales Revenue
+                </div>
+
+                <div class="card-body chart-box">
+                    <canvas #dailySalesCanvas></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card dashboard-card">
+                <div class="card-header">
+                    Monthly Sales Revenue
+                </div>
+
+                <div class="card-body chart-box">
+                    <canvas #monthlySalesCanvas></canvas>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-6">
+            <div class="card dashboard-card">
+                <div class="card-header">
+                    Top Selling Products
+                </div>
+
+                <div class="card-body chart-box">
+                    <canvas #topProductCanvas></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card dashboard-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Top Customers</span>
+                    <span class="record-badge">{{ topCustomers.length }} Customers</span>
+                </div>
+
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Customer</th>
+                                    <th>Total Purchase</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @for(customer of topCustomers; track customer.customerName; let i = $index) {
+                                <tr>
+                                    <td>{{ i + 1 }}</td>
+                                    <td><strong>{{ customer.customerName }}</strong></td>
+                                    <td>Rs. {{ customer.amount }}</td>
+                                </tr>
+                                }
+
+                                @if(topCustomers.length === 0) {
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted py-4">
+                                        No customer sales found.
+                                    </td>
+                                </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card dashboard-card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span>Top Selling Items</span>
+            <span class="record-badge">{{ topProducts.length }} Products</span>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle dashboard-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Product Name</th>
+                            <th>Total Quantity Sold</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @for(product of topProducts; track product.productName; let i = $index) {
+                        <tr>
+                            <td>{{ i + 1 }}</td>
+                            <td><strong>{{ product.productName }}</strong></td>
+                            <td>{{ product.quantity }}</td>
+                        </tr>
+                        }
+
+                        @if(topProducts.length === 0) {
+                        <tr>
+                            <td colspan="3" class="text-center text-muted py-4">
+                                No product sales found.
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>

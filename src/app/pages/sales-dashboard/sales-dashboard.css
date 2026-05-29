@@ -1,0 +1,117 @@
+.sales-dashboard-page {
+  background: #f8fafc;
+  min-height: 100vh;
+}
+
+.page-header {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: white;
+  padding: 28px;
+  border-radius: 18px;
+  border-bottom: 3px solid #38bdf8;
+}
+
+.page-header h2 {
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.page-header p {
+  color: #cbd5e1;
+  margin-bottom: 0;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 18px;
+  padding: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+  transition: 0.3s;
+  min-height: 110px;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  border-color: #38bdf8;
+}
+
+.stat-card h6 {
+  color: #64748b;
+  margin-bottom: 6px;
+}
+
+.stat-card h3 {
+  color: #0f172a;
+  font-weight: 800;
+  margin-bottom: 0;
+}
+
+.stat-card i {
+  font-size: 34px;
+  color: #38bdf8;
+}
+
+.dashboard-card {
+  border: none;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.card-header {
+  background: #0f172a;
+  color: white;
+  font-weight: 700;
+  padding: 16px 22px;
+  border-bottom: 2px solid #38bdf8;
+}
+
+.chart-box {
+  min-height: 330px;
+}
+
+.chart-box {
+  height: 320px;
+  position: relative;
+}
+
+.chart-box canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.record-badge {
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #38bdf8;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.dashboard-table thead th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dashboard-table td {
+  vertical-align: middle;
+}
+
+@media (max-width: 768px) {
+  .page-header {
+    text-align: center;
+  }
+
+  .card-header {
+    flex-direction: column;
+    gap: 8px;
+  }
+}

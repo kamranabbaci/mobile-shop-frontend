@@ -1,0 +1,329 @@
+<div class="product-page container-fluid px-4 py-4">
+
+    @if(alertMessage) {
+    <div class="alert alert-{{alertType}} alert-dismissible fade show custom-alert" role="alert">
+        {{ alertMessage }}
+        <button type="button" class="btn-close" (click)="alertMessage = ''"></button>
+    </div>
+    }
+
+    <div class="page-header mb-4">
+        <div>
+            <h2>Product Management</h2>
+            <p>Manage mobile products, stock, pricing, specifications, and status.</p>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-3">
+            <div class="stats-card">
+                <div>
+                    <h6>Total Products</h6>
+                    <h3>{{ totalProducts }}</h3>
+                </div>
+                <i class="bi bi-phone-fill"></i>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stats-card">
+                <div>
+                    <h6>Active Products</h6>
+                    <h3>{{ activeProducts }}</h3>
+                </div>
+                <i class="bi bi-check-circle-fill"></i>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stats-card">
+                <div>
+                    <h6>Low Stock</h6>
+                    <h3>{{ lowStockProducts }}</h3>
+                </div>
+                <i class="bi bi-exclamation-triangle-fill"></i>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stats-card">
+                <div>
+                    <h6>Out of Stock</h6>
+                    <h3>{{ outOfStockProducts }}</h3>
+                </div>
+                <i class="bi bi-x-circle-fill"></i>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card product-card mb-4">
+        <div class="card-header">
+            {{ isEditMode ? 'Update Product' : 'Add New Product' }}
+        </div>
+
+        <div class="card-body">
+            <form #productForm="ngForm" (ngSubmit)="onSubmit(productForm)">
+
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+                        <label class="form-label">Product Name</label>
+                        <input type="text" class="form-control" name="productName" placeholder="Enter product name"
+                            [(ngModel)]="productData.productName" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Brand</label>
+                        <select class="form-select" name="brand" [(ngModel)]="productData.brand" required>
+                            <option value="">Select Brand</option>
+                            @for(brand of brands; track brand) {
+                            <option [value]="brand">{{ brand }}</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Category</label>
+                        <select class="form-select" name="category" [(ngModel)]="productData.category" required>
+                            <option value="">Select Category</option>
+                            @for(category of categories; track category) {
+                            <option [value]="category">{{ category }}</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Model Number</label>
+                        <input type="text" class="form-control" name="modelNumber" placeholder="Enter model number"
+                            [(ngModel)]="productData.modelNumber">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Purchase Price</label>
+                        <input type="number" class="form-control" name="purchasePrice"
+                            placeholder="Enter purchase price" [(ngModel)]="productData.purchasePrice" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Selling Price</label>
+                        <input type="number" class="form-control" name="sellingPrice" placeholder="Enter selling price"
+                            [(ngModel)]="productData.sellingPrice" required>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Quantity</label>
+                        <input type="number" class="form-control" name="quantity" placeholder="Quantity"
+                            [(ngModel)]="productData.quantity" required>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">RAM</label>
+                        <select class="form-select" name="ram" [(ngModel)]="productData.ram">
+                            <option value="">Select RAM</option>
+                            @for(ram of ramOptions; track ram) {
+                            <option [value]="ram">{{ ram }}</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Storage</label>
+                        <select class="form-select" name="storage" [(ngModel)]="productData.storage">
+                            <option value="">Select Storage</option>
+                            @for(storage of storageOptions; track storage) {
+                            <option [value]="storage">{{ storage }}</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Color</label>
+                        <select class="form-select" name="color" [(ngModel)]="productData.color">
+                            <option value="">Select Color</option>
+                            @for(color of colorOptions; track color) {
+                            <option [value]="color">{{ color }}</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Warranty</label>
+                        <select class="form-select" name="warranty" [(ngModel)]="productData.warranty">
+                            <option value="">Select Warranty</option>
+                            @for(warranty of warrantyOptions; track warranty) {
+                            <option [value]="warranty">{{ warranty }}</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Status</label>
+                        <select class="form-select" name="status" [(ngModel)]="productData.status">
+                            @for(status of statusOptions; track status) {
+                            <option [value]="status">{{ status }}</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Profit</label>
+                        <input type="text" class="form-control profit-input"
+                            [value]="productData.sellingPrice - productData.purchasePrice" readonly>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label">Description</label>
+                        <textarea rows="3" class="form-control" name="description"
+                            placeholder="Enter product description" [(ngModel)]="productData.description">
+            </textarea>
+                    </div>
+
+                </div>
+
+                <div class="mt-4 d-flex justify-content-center gap-2">
+                    <button type="submit" class="btn btn-main px-5" [disabled]="isSubmitLoading || productForm.invalid">
+
+                        @if(isSubmitLoading) {
+                        <span class="spinner-border spinner-border-sm me-2"></span>
+                        }
+
+                        {{ isSubmitLoading ? 'Please wait...' : (isEditMode ? 'Update Product' : 'Save Product') }}
+                    </button>
+
+                    @if(isEditMode) {
+                    <button type="button" class="btn btn-cancel px-4" (click)="cancelEdit(productForm)">
+                        Cancel
+                    </button>
+                    }
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <div class="card table-card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <div>Product List</div>
+
+            <span class="record-badge">
+                Total Records: {{ filteredProducts.length }}
+            </span>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row g-3 mb-3 filter-box">
+                <div class="col-md-4">
+                    <input type="text" class="form-control" placeholder="Search product, brand, category, model..."
+                        name="searchText" [(ngModel)]="searchText">
+                </div>
+
+                <div class="col-md-3">
+                    <select class="form-select" name="selectedBrand" [(ngModel)]="selectedBrand">
+                        <option value="">All Brands</option>
+                        @for(brand of brands; track brand) {
+                        <option [value]="brand">{{ brand }}</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <select class="form-select" name="selectedCategory" [(ngModel)]="selectedCategory">
+                        <option value="">All Categories</option>
+                        @for(category of categories; track category) {
+                        <option [value]="category">{{ category }}</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <button class="btn btn-outline-reset w-100"
+                        (click)="searchText=''; selectedBrand=''; selectedCategory=''">
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle product-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Product</th>
+                            <th>Brand</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Qty</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                            <th class="text-center">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @for(item of filteredProducts; track item.productID) {
+                        <tr>
+                            <td>{{ item.productID }}</td>
+
+                            <td>
+                                <strong>{{ item.productName }}</strong>
+                                <br>
+                                <small class="text-muted">
+                                    {{ item.modelNumber }} | {{ item.ram }} | {{ item.storage }} | {{ item.color }}
+                                </small>
+                            </td>
+
+                            <td>{{ item.brand }}</td>
+                            <td>{{ item.category }}</td>
+                            <td>
+                                <strong>Rs. {{ item.sellingPrice }}</strong>
+                            </td>
+                            <td>{{ item.quantity }}</td>
+
+                            <td>
+                                <span class="badge" [class]="getStockBadge(item.quantity)">
+                                    {{ getStockText(item.quantity) }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="badge" [class]="item.status === 'Active' ? 'bg-success' : 'bg-secondary'">
+                                    {{ item.status }}
+                                </span>
+                            </td>
+
+                            <td class="text-center">
+                                <button class="btn btn-edit btn-sm mx-1" (click)="editProduct(item)">
+                                    Edit
+                                </button>
+
+                                <button class="btn btn-delete btn-sm mx-1" (click)="deleteProduct(item.productID)"
+                                    [disabled]="deletingProductID === item.productID">
+
+                                    @if(deletingProductID === item.productID) {
+                                    <span class="spinner-border spinner-border-sm me-1"></span>
+                                    }
+
+                                    {{ deletingProductID === item.productID ? 'Deleting...' : 'Delete' }}
+                                </button>
+                            </td>
+                        </tr>
+                        }
+
+                        @if(filteredProducts.length === 0) {
+                        <tr>
+                            <td colspan="9" class="text-center text-muted py-4">
+                                No products found.
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>

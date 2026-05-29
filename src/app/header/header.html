@@ -1,0 +1,102 @@
+<nav class="navbar navbar-expand-lg custom-navbar shadow-sm">
+
+  <div class="container-fluid">
+
+    <!-- Logo -->
+
+    <a class="navbar-brand d-flex align-items-center" routerLink="/home">
+
+      <img src="logo.png" alt="JS Mobile" class="logo">
+
+      <div class="ms-2">
+
+        <div class="brand-title">
+          JS Mobile
+        </div>
+
+        <div class="brand-subtitle">
+          Management System
+        </div>
+
+      </div>
+
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+
+      <span class="navbar-toggler-icon"></span>
+
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      <ul class="navbar-nav ms-auto">
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/home" routerLinkActive="active-link">
+            <i class="bi bi-house-door-fill me-1"></i>
+            Home
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/inventory" routerLinkActive="active-link">
+            <i class="bi bi-box-seam me-1"></i>
+            Inventory
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/products" routerLinkActive="active-link">
+            <i class="bi bi-phone-fill me-1"></i>
+            Products
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/customer" routerLinkActive="active-link">
+            <i class="bi bi-people-fill me-1"></i>
+            Customers
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/sales" routerLinkActive="active-link">
+            <i class="bi bi-cart-check-fill me-1"></i>
+            Sales
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/sales-dashboard" routerLinkActive="active-link">
+            <i class="bi bi-bar-chart-fill me-1"></i>
+            Dashboard
+          </a>
+        </li>
+
+      </ul>
+
+      <div class="header-summary ms-lg-3 mt-3 mt-lg-0">
+
+        <span>
+          <i class="bi bi-phone-fill"></i>
+          Products: {{ totalProducts }}
+        </span>
+
+        <span>
+          <i class="bi bi-people-fill"></i>
+          Customers: {{ totalCustomers }}
+        </span>
+
+        <span>
+          <i class="bi bi-cash-stack"></i>
+          Today: Rs. {{ todaySales }}
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</nav>

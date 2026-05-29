@@ -1,0 +1,76 @@
+.footer {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+
+  color: white;
+
+  padding: 35px 0 15px 0;
+
+  margin-top: 50px;
+}
+
+.footer-logo {
+  width: 65px;
+  height: 65px;
+  border-radius: 12px;
+}
+
+.footer h4 {
+  color: #38bdf8;
+  font-weight: 700;
+}
+
+.footer-heading {
+  color: #38bdf8;
+  margin-bottom: 15px;
+}
+
+.footer-text {
+  color: #cbd5e1;
+}
+
+.social-icons a {
+  text-decoration: none;
+  color: white;
+  font-size: 24px;
+  margin: 0 10px;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  color: #38bdf8;
+  transform: translateY(-3px);
+}
+
+.online-status {
+  color: #22c55e;
+  font-weight: 600;
+}
+
+hr {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.footer small {
+  color: #94a3b8;
+}
+.clock-box {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 14px;
+  padding: 14px;
+  display: inline-block;
+  min-width: 230px;
+}
+
+.clock-time {
+  font-size: 24px;
+  font-weight: 700;
+  color: #38bdf8;
+  letter-spacing: 1px;
+}
+
+.clock-date {
+  font-size: 13px;
+  color: #cbd5e1;
+  margin-top: 5px;
+}

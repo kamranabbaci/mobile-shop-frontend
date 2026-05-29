@@ -1,0 +1,336 @@
+<div class="customer-page container-fluid px-4 py-4">
+
+    @if(alertMessage) {
+    <div class="alert alert-{{alertType}} alert-dismissible fade show custom-alert" role="alert">
+        {{ alertMessage }}
+        <button type="button" class="btn-close" (click)="alertMessage = ''"></button>
+    </div>
+    }
+
+    <div class="page-header mb-4">
+        <div>
+            <h2>Customer Management</h2>
+            <p>Manage customer records, contact details, status, and purchase history.</p>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="stats-card">
+                <div>
+                    <h6>Total Customers</h6>
+                    <h3>{{ totalCustomers }}</h3>
+                </div>
+                <i class="bi bi-people-fill"></i>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stats-card">
+                <div>
+                    <h6>Active Customers</h6>
+                    <h3>{{ activeCustomers }}</h3>
+                </div>
+                <i class="bi bi-person-check-fill"></i>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stats-card">
+                <div>
+                    <h6>Inactive Customers</h6>
+                    <h3>{{ inactiveCustomers }}</h3>
+                </div>
+                <i class="bi bi-person-x-fill"></i>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card customer-card mb-4">
+        <div class="card-header">
+            {{ isEditMode ? 'Update Customer' : 'Add New Customer' }}
+        </div>
+
+        <div class="card-body">
+            <form #customerForm="ngForm" (ngSubmit)="onSubmit(customerForm)">
+
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+                        <label class="form-label">Customer Name</label>
+                        <input type="text" class="form-control" name="customerName" placeholder="Enter customer name"
+                            [(ngModel)]="customerData.customerName" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Phone Number</label>
+                        <input type="text" class="form-control" name="phoneNumber" placeholder="Enter phone number"
+                            [(ngModel)]="customerData.phoneNumber" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" name="email" placeholder="Enter email"
+                            [(ngModel)]="customerData.email">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">City</label>
+                        <input type="text" class="form-control" name="city" placeholder="Enter city"
+                            [(ngModel)]="customerData.city">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Status</label>
+                        <select class="form-select" name="status" [(ngModel)]="customerData.status">
+                            @for(status of statusOptions; track status) {
+                            <option [value]="status">{{ status }}</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label">Address</label>
+                        <textarea rows="3" class="form-control" name="address" placeholder="Enter customer address"
+                            [(ngModel)]="customerData.address">
+            </textarea>
+                    </div>
+
+                </div>
+
+                <div class="mt-4 d-flex justify-content-center gap-2">
+                    <button type="submit" class="btn btn-main px-5"
+                        [disabled]="isSubmitLoading || customerForm.invalid">
+
+                        @if(isSubmitLoading) {
+                        <span class="spinner-border spinner-border-sm me-2"></span>
+                        }
+
+                        {{ isSubmitLoading ? 'Please wait...' : (isEditMode ? 'Update Customer' : 'Save Customer') }}
+                    </button>
+
+                    @if(isEditMode) {
+                    <button type="button" class="btn btn-cancel px-4" (click)="cancelEdit(customerForm)">
+                        Cancel
+                    </button>
+                    }
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <div class="card table-card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <div>Customer List</div>
+
+            <span class="record-badge">
+                Total Records: {{ filteredCustomers.length }}
+            </span>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row g-3 mb-3 filter-box">
+                <div class="col-md-5">
+                    <input type="text" class="form-control" placeholder="Search customer, phone, email, city..."
+                        name="searchText" [(ngModel)]="searchText">
+                </div>
+
+                <div class="col-md-3">
+                    <select class="form-select" name="selectedCity" [(ngModel)]="selectedCity">
+                        <option value="">All Cities</option>
+                        @for(city of uniqueCities; track city) {
+                        <option [value]="city">{{ city }}</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <select class="form-select" name="selectedStatus" [(ngModel)]="selectedStatus">
+                        <option value="">All Status</option>
+                        @for(status of statusOptions; track status) {
+                        <option [value]="status">{{ status }}</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <button class="btn btn-outline-reset w-100"
+                        (click)="searchText=''; selectedCity=''; selectedStatus=''">
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle customer-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Customer</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>City</th>
+                            <th>Status</th>
+                            <th>Created Date</th>
+                            <th class="text-center">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @for(item of filteredCustomers; track item.customerID) {
+                        <tr>
+                            <td>{{ item.customerID }}</td>
+
+                            <td>
+                                <strong>{{ item.customerName }}</strong>
+                                <br>
+                                <small class="text-muted">{{ item.address }}</small>
+                            </td>
+
+                            <td>{{ item.phoneNumber }}</td>
+                            <td>{{ item.email }}</td>
+                            <td>{{ item.city }}</td>
+
+                            <td>
+                                <span class="badge" [class]="item.status === 'Active' ? 'bg-success' : 'bg-secondary'">
+                                    {{ item.status }}
+                                </span>
+                            </td>
+
+                            <td>{{ item.createdDate | date:'mediumDate' }}</td>
+
+                            <td class="text-center action-buttons">
+                                <button class="btn btn-edit btn-sm mx-1" (click)="editCustomer(item)">
+                                    Edit
+                                </button>
+
+                                <button class="btn btn-delete btn-sm mx-1" (click)="deleteCustomer(item.customerID)"
+                                    [disabled]="deletingCustomerID === item.customerID">
+
+                                    @if(deletingCustomerID === item.customerID) {
+                                    <span class="spinner-border spinner-border-sm me-1"></span>
+                                    }
+
+                                    {{ deletingCustomerID === item.customerID ? 'Deleting...' : 'Delete' }}
+                                </button>
+
+                                <button type="button" class="btn btn-history btn-sm mx-1"
+                                    (click)="viewPurchaseHistory(item)" data-bs-toggle="modal"
+                                    data-bs-target="#purchaseHistoryModal">
+                                    History
+                                </button>
+                            </td>
+                        </tr>
+                        }
+
+                        @if(filteredCustomers.length === 0) {
+                        <tr>
+                            <td colspan="8" class="text-center text-muted py-4">
+                                No customers found.
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<div class="modal fade" id="purchaseHistoryModal" tabindex="-1" aria-hidden="true">
+
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content history-modal">
+
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Purchase History - {{ selectedCustomerName }}
+                </h5>
+
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal">
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                @if(isHistoryLoading) {
+                <div class="text-center py-4">
+                    <div class="spinner-border text-info"></div>
+                    <p class="mt-2 text-muted">Loading purchase history...</p>
+                </div>
+                }
+
+                @if(!isHistoryLoading) {
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <div class="history-stat-card">
+                            <h6>Total Items Purchased</h6>
+                            <h4>{{ customerTotalItems }}</h4>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="history-stat-card">
+                            <h6>Total Purchase Amount</h6>
+                            <h4>Rs. {{ customerTotalPurchase }}</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle customer-table">
+                        <thead>
+                            <tr>
+                                <th>Sale ID</th>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Unit Price</th>
+                                <th>Discount</th>
+                                <th>Total</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @for(item of purchaseHistoryList; track item.saleID) {
+                            <tr>
+                                <td>{{ item.saleID }}</td>
+                                <td>{{ item.productName }}</td>
+                                <td>{{ item.quantity }}</td>
+                                <td>Rs. {{ item.unitPrice }}</td>
+                                <td>Rs. {{ item.discount }}</td>
+                                <td><strong>Rs. {{ item.totalAmount }}</strong></td>
+                                <td>{{ item.saleDate | date:'medium' }}</td>
+                            </tr>
+                            }
+
+                            @if(purchaseHistoryList.length === 0) {
+                            <tr>
+                                <td colspan="7" class="text-center text-muted py-4">
+                                    No purchase history found for this customer.
+                                </td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                }
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-cancel" data-bs-dismiss="modal">
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>

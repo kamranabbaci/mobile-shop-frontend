@@ -1,0 +1,145 @@
+.inventory-page {
+  background: #f8fafc;
+  min-height: 100vh;
+}
+
+.page-header {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: white;
+  padding: 28px;
+  border-radius: 18px;
+  border-bottom: 3px solid #38bdf8;
+}
+
+.page-header h2 {
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.page-header p {
+  color: #cbd5e1;
+  margin-bottom: 0;
+}
+
+.inventory-card,
+.table-card {
+  border: none;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.card-header {
+  background: #0f172a;
+  color: white;
+  font-weight: 700;
+  padding: 16px 22px;
+  border-bottom: 2px solid #38bdf8;
+}
+
+.form-label {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.form-control {
+  border-radius: 10px;
+  padding: 11px 14px;
+  border: 1px solid #cbd5e1;
+}
+
+.form-control:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.2);
+}
+
+.btn-main {
+  background: #38bdf8;
+  color: #0f172a;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+}
+
+.btn-main:hover {
+  background: #0ea5e9;
+  color: #0f172a;
+}
+
+.btn-cancel {
+  background: #64748b;
+  color: white;
+  border-radius: 10px;
+}
+
+.btn-cancel:hover {
+  background: #475569;
+  color: white;
+}
+
+.record-badge {
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #38bdf8;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.inventory-table thead th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.inventory-table td {
+  vertical-align: middle;
+}
+
+.btn-edit {
+  background: #facc15;
+  color: #0f172a;
+  font-weight: 600;
+  border: none;
+}
+
+.btn-edit:hover {
+  background: #eab308;
+}
+
+.btn-delete {
+  background: #ef4444;
+  color: white;
+  font-weight: 600;
+  border: none;
+}
+
+.btn-delete:hover {
+  background: #dc2626;
+  color: white;
+}
+
+.custom-alert {
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.badge {
+  padding: 7px 10px;
+}
+
+@media (max-width: 768px) {
+  .page-header {
+    text-align: center;
+  }
+
+  .record-badge {
+    margin-top: 8px;
+  }
+
+  .card-header {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
